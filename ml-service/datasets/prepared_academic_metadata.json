@@ -1,0 +1,159 @@
+{
+  "audit_counts": {
+    "raw_rows": 943010,
+    "raw_columns": 68,
+    "after_cohort_2012_plus_excl_2015": 290384,
+    "excluded_legacy_tuition_rows": 1701,
+    "after_tuition_era_filter": 288683,
+    "excluded_non_integer_legacy_pro_rows": 428,
+    "after_structural_modern_regime_filter": 288255,
+    "modern_with_pro_mean_ge_50": 288237,
+    "hs_sentinel_minus1_converted_to_nan": {
+      "CR.HS": 0,
+      "MATH.HS": 0,
+      "NS.HS": 0,
+      "SC.HS": 0,
+      "ENG.HS": 0
+    },
+    "excluded_invalid_or_missing_birthyear": 749,
+    "excluded_invalid_or_missing_hs_scores": 0,
+    "after_birthyear_and_hs_quality_filters": 287506,
+    "pro_zero_investigation": {
+      "QR.PRO": {
+        "zero_count": 50,
+        "min_nonzero_score": 66,
+        "other4_mean_when_zero": 111.88
+      },
+      "CR.PRO": {
+        "zero_count": 44,
+        "min_nonzero_score": 54,
+        "other4_mean_when_zero": 92.73
+      },
+      "CS.PRO": {
+        "zero_count": 200,
+        "min_nonzero_score": 56,
+        "other4_mean_when_zero": 119.27
+      },
+      "ENG.PRO": {
+        "zero_count": 540,
+        "min_nonzero_score": 72,
+        "other4_mean_when_zero": 130.14
+      },
+      "WC.PRO": {
+        "zero_count": 8940,
+        "min_nonzero_score": 49,
+        "other4_mean_when_zero": 148.61
+      }
+    },
+    "excluded_pro_zero_ungraded_rows": 9606,
+    "final_clean_rows": 277900
+  },
+  "final_shape": {
+    "rows": 277900,
+    "columns": 14
+  },
+  "feature_groups": {
+    "high_school_academic": [
+      "CR.HS",
+      "MATH.HS",
+      "NS.HS",
+      "SC.HS",
+      "ENG.HS"
+    ],
+    "verified_demographic_and_survey": [
+      "gender",
+      "birthyear",
+      "int.s",
+      "comp.s",
+      "wasm.s",
+      "car.s"
+    ],
+    "optional_study_choice": [
+      "degree.focus",
+      "degree.method"
+    ],
+    "target": "pro_mean"
+  },
+  "column_missingness": {
+    "CR.HS": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "dtype": "float64"
+    },
+    "MATH.HS": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "dtype": "float64"
+    },
+    "NS.HS": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "dtype": "float64"
+    },
+    "SC.HS": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "dtype": "float64"
+    },
+    "ENG.HS": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "dtype": "float64"
+    },
+    "gender": {
+      "missing_count": 58,
+      "missing_pct": 0.0209,
+      "dtype": "object"
+    },
+    "birthyear": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "dtype": "int64"
+    },
+    "int.s": {
+      "missing_count": 515,
+      "missing_pct": 0.1853,
+      "dtype": "float64"
+    },
+    "comp.s": {
+      "missing_count": 7314,
+      "missing_pct": 2.6319,
+      "dtype": "float64"
+    },
+    "wasm.s": {
+      "missing_count": 492,
+      "missing_pct": 0.177,
+      "dtype": "float64"
+    },
+    "car.s": {
+      "missing_count": 496,
+      "missing_pct": 0.1785,
+      "dtype": "float64"
+    },
+    "degree.focus": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "dtype": "object"
+    },
+    "degree.method": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "dtype": "object"
+    },
+    "pro_mean": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "dtype": "float64"
+    }
+  },
+  "target_distribution": {
+    "count": 277900,
+    "mean": 155.5018,
+    "std": 23.2848,
+    "min": 77.4,
+    "q25": 138.6,
+    "median": 154.6,
+    "q75": 171.8,
+    "max": 268.8
+  }
+}

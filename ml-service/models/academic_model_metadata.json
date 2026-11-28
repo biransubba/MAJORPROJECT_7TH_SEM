@@ -1,0 +1,65 @@
+{
+  "model_name": "HistGradientBoostingRegressor",
+  "artifact_file": "academic_performance_model.joblib",
+  "configuration": "Configuration A (Primary Pre-University Model)",
+  "target": "pro_mean",
+  "target_definition": "Mean of QR.PRO, CR.PRO, CS.PRO, ENG.PRO, and WC.PRO (Modern 0-300 scale)",
+  "features": [
+    "CR.HS",
+    "MATH.HS",
+    "NS.HS",
+    "SC.HS",
+    "ENG.HS",
+    "gender",
+    "birthyear",
+    "int.s",
+    "comp.s",
+    "wasm.s",
+    "car.s"
+  ],
+  "hyperparameters": {
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 50
+  },
+  "training_config": {
+    "split_strategy": "80/20 random train/test split",
+    "random_seed": 42,
+    "train_rows": 222320,
+    "test_rows": 55580,
+    "cv_folds_on_train": 3
+  },
+  "evaluation_metrics": {
+    "random_split_train": {
+      "mae": 10.3628,
+      "mse": 177.8842,
+      "rmse": 13.3373,
+      "r2": 0.6717
+    },
+    "random_split_cv_train": {
+      "mae_mean": 10.4605,
+      "rmse_mean": 13.4703,
+      "rmse_std": 0.0242,
+      "r2_mean": 0.6652,
+      "r2_std": 0.0008
+    },
+    "random_split_test": {
+      "mae": 10.4753,
+      "mse": 182.5088,
+      "rmse": 13.5096,
+      "r2": 0.664
+    },
+    "chronological_holdout_test": {
+      "mae": 10.568,
+      "mse": 190.5297,
+      "rmse": 13.8032,
+      "r2": 0.6464
+    }
+  },
+  "limitations": [
+    "Trained on Colombian ICFES Saber 11 -> Saber Pro exam records (2012-2019, excluding 2015).",
+    "Not calibrated or validated for Indian board exams or Indian university grades.",
+    "Target pro_mean excludes 9,606 rows with 0.0 PRO sub-scores whose exact meaning is undocumented."
+  ]
+}

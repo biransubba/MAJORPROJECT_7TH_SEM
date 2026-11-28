@@ -1,0 +1,22 @@
+{
+  "name": "ai-career-recommendation-backend",
+  "version": "1.0.0",
+  "description": "Node.js + Express backend API for the AI-Based Education and Career Recommendation System",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed:careers": "node scripts/seedCareers.js",
+    "seed:careers:apply": "node scripts/seedCareers.js --apply",
+    "test:seed": "node --test tests/seedCareers.test.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.10.0"
+  }
+}

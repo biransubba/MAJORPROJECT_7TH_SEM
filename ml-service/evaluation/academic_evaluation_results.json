@@ -1,0 +1,1100 @@
+{
+  "dataset": {
+    "path": "datasets\\prepared_academic_regression.csv",
+    "rows": 277900,
+    "columns": 14,
+    "target": "pro_mean",
+    "target_definition": "Mean of QR.PRO, CR.PRO, CS.PRO, ENG.PRO, and WC.PRO (Modern 0-300 scale)"
+  },
+  "splits": {
+    "random_80_20": {
+      "random_seed": 42,
+      "train_count": 222320,
+      "test_count": 55580
+    },
+    "chronological_holdout": {
+      "train_cohorts": [
+        2012,
+        2013
+      ],
+      "train_count": 206809,
+      "test_cohorts": [
+        2014,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "test_count": 71091,
+      "sub_slice_2016_2019_count": 2379
+    }
+  },
+  "feature_configurations": {
+    "config_a_primary": [
+      "CR.HS",
+      "MATH.HS",
+      "NS.HS",
+      "SC.HS",
+      "ENG.HS",
+      "gender",
+      "birthyear",
+      "int.s",
+      "comp.s",
+      "wasm.s",
+      "car.s"
+    ],
+    "config_b_secondary": [
+      "CR.HS",
+      "MATH.HS",
+      "NS.HS",
+      "SC.HS",
+      "ENG.HS",
+      "gender",
+      "birthyear",
+      "int.s",
+      "comp.s",
+      "wasm.s",
+      "car.s",
+      "degree.focus",
+      "degree.method"
+    ]
+  },
+  "experiments": {
+    "random_split_config_a": {
+      "tuning": {
+        "DecisionTreeRegressor": {
+          "candidates": [
+            {
+              "params": {
+                "max_depth": 6,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 14.202,
+              "cv_r2": 0.6278
+            },
+            {
+              "params": {
+                "max_depth": 10,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.8951,
+              "cv_r2": 0.6437
+            },
+            {
+              "params": {
+                "max_depth": 14,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.9225,
+              "cv_r2": 0.6423
+            }
+          ],
+          "selected_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 50
+          }
+        },
+        "HistGradientBoostingRegressor": {
+          "candidates": [
+            {
+              "params": {
+                "learning_rate": 0.05,
+                "max_iter": 200,
+                "max_leaf_nodes": 31,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.4703,
+              "cv_r2": 0.6652
+            },
+            {
+              "params": {
+                "learning_rate": 0.08,
+                "max_iter": 250,
+                "max_leaf_nodes": 63,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.475,
+              "cv_r2": 0.6649
+            }
+          ],
+          "selected_params": {
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          }
+        }
+      },
+      "models": {
+        "DummyRegressor": {
+          "params": {
+            "strategy": "mean"
+          },
+          "fit_and_cv_seconds": 1.8,
+          "train": {
+            "mae": 18.9581,
+            "mse": 541.9091,
+            "rmse": 23.2789,
+            "r2": 0.0
+          },
+          "cv_train": {
+            "mae_mean": 18.9581,
+            "rmse_mean": 23.2789,
+            "rmse_std": 0.0413,
+            "r2_mean": -0.0,
+            "r2_std": 0.0
+          },
+          "test": {
+            "mae": 18.9718,
+            "mse": 543.2582,
+            "rmse": 23.3079,
+            "r2": -0.0001
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.029,
+            "r2_diff_train_minus_test": 0.0001
+          }
+        },
+        "LinearRegression": {
+          "params": {},
+          "fit_and_cv_seconds": 1.8,
+          "train": {
+            "mae": 10.6092,
+            "mse": 186.077,
+            "rmse": 13.641,
+            "r2": 0.6566
+          },
+          "cv_train": {
+            "mae_mean": 10.6099,
+            "rmse_mean": 13.6416,
+            "rmse_std": 0.0259,
+            "r2_mean": 0.6566,
+            "r2_std": 0.0009
+          },
+          "test": {
+            "mae": 10.6375,
+            "mse": 188.0388,
+            "rmse": 13.7127,
+            "r2": 0.6539
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.0717,
+            "r2_diff_train_minus_test": 0.0027
+          }
+        },
+        "DecisionTreeRegressor": {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 50
+          },
+          "fit_and_cv_seconds": 3.7,
+          "train": {
+            "mae": 10.5404,
+            "mse": 183.2891,
+            "rmse": 13.5384,
+            "r2": 0.6618
+          },
+          "cv_train": {
+            "mae_mean": 10.8191,
+            "rmse_mean": 13.8951,
+            "rmse_std": 0.0207,
+            "r2_mean": 0.6437,
+            "r2_std": 0.001
+          },
+          "test": {
+            "mae": 10.8239,
+            "mse": 193.6625,
+            "rmse": 13.9163,
+            "r2": 0.6435
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.3779,
+            "r2_diff_train_minus_test": 0.0183
+          }
+        },
+        "RandomForestRegressor": {
+          "params": {
+            "n_estimators": 80,
+            "max_depth": 16,
+            "min_samples_leaf": 25,
+            "max_samples": 0.5,
+            "n_jobs": -1
+          },
+          "fit_and_cv_seconds": 32.62,
+          "train": {
+            "mae": 10.0951,
+            "mse": 169.0848,
+            "rmse": 13.0033,
+            "r2": 0.688
+          },
+          "cv_train": {
+            "mae_mean": 10.5161,
+            "rmse_mean": 13.5415,
+            "rmse_std": 0.0285,
+            "r2_mean": 0.6616,
+            "r2_std": 0.0011
+          },
+          "test": {
+            "mae": 10.5336,
+            "mse": 184.5199,
+            "rmse": 13.5838,
+            "r2": 0.6603
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.5805,
+            "r2_diff_train_minus_test": 0.0277
+          }
+        },
+        "HistGradientBoostingRegressor": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          },
+          "fit_and_cv_seconds": 21.8,
+          "train": {
+            "mae": 10.3628,
+            "mse": 177.8842,
+            "rmse": 13.3373,
+            "r2": 0.6717
+          },
+          "cv_train": {
+            "mae_mean": 10.4605,
+            "rmse_mean": 13.4703,
+            "rmse_std": 0.0242,
+            "r2_mean": 0.6652,
+            "r2_std": 0.0008
+          },
+          "test": {
+            "mae": 10.4753,
+            "mse": 182.5088,
+            "rmse": 13.5096,
+            "r2": 0.664
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.1723,
+            "r2_diff_train_minus_test": 0.0077
+          }
+        }
+      }
+    },
+    "random_split_config_b": {
+      "tuning": {
+        "DecisionTreeRegressor": {
+          "candidates": [
+            {
+              "params": {
+                "max_depth": 6,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 14.1999,
+              "cv_r2": 0.6279
+            },
+            {
+              "params": {
+                "max_depth": 10,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.8791,
+              "cv_r2": 0.6445
+            },
+            {
+              "params": {
+                "max_depth": 14,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.8952,
+              "cv_r2": 0.6437
+            }
+          ],
+          "selected_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 50
+          }
+        },
+        "HistGradientBoostingRegressor": {
+          "candidates": [
+            {
+              "params": {
+                "learning_rate": 0.05,
+                "max_iter": 200,
+                "max_leaf_nodes": 31,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.2696,
+              "cv_r2": 0.6751
+            },
+            {
+              "params": {
+                "learning_rate": 0.08,
+                "max_iter": 250,
+                "max_leaf_nodes": 63,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.2699,
+              "cv_r2": 0.6751
+            }
+          ],
+          "selected_params": {
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          }
+        }
+      },
+      "models": {
+        "DummyRegressor": {
+          "params": {
+            "strategy": "mean"
+          },
+          "fit_and_cv_seconds": 3.16,
+          "train": {
+            "mae": 18.9581,
+            "mse": 541.9091,
+            "rmse": 23.2789,
+            "r2": 0.0
+          },
+          "cv_train": {
+            "mae_mean": 18.9581,
+            "rmse_mean": 23.2789,
+            "rmse_std": 0.0413,
+            "r2_mean": -0.0,
+            "r2_std": 0.0
+          },
+          "test": {
+            "mae": 18.9718,
+            "mse": 543.2582,
+            "rmse": 23.3079,
+            "r2": -0.0001
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.029,
+            "r2_diff_train_minus_test": 0.0001
+          }
+        },
+        "LinearRegression": {
+          "params": {},
+          "fit_and_cv_seconds": 6.7,
+          "train": {
+            "mae": 10.4406,
+            "mse": 180.6314,
+            "rmse": 13.4399,
+            "r2": 0.6667
+          },
+          "cv_train": {
+            "mae_mean": 10.4451,
+            "rmse_mean": 13.4453,
+            "rmse_std": 0.0234,
+            "r2_mean": 0.6664,
+            "r2_std": 0.001
+          },
+          "test": {
+            "mae": 10.4616,
+            "mse": 182.0628,
+            "rmse": 13.4931,
+            "r2": 0.6649
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.0532,
+            "r2_diff_train_minus_test": 0.0018
+          }
+        },
+        "DecisionTreeRegressor": {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 50
+          },
+          "fit_and_cv_seconds": 9.66,
+          "train": {
+            "mae": 10.526,
+            "mse": 182.863,
+            "rmse": 13.5227,
+            "r2": 0.6626
+          },
+          "cv_train": {
+            "mae_mean": 10.8071,
+            "rmse_mean": 13.8791,
+            "rmse_std": 0.0275,
+            "r2_mean": 0.6445,
+            "r2_std": 0.0008
+          },
+          "test": {
+            "mae": 10.8079,
+            "mse": 193.1305,
+            "rmse": 13.8971,
+            "r2": 0.6445
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.3744,
+            "r2_diff_train_minus_test": 0.0181
+          }
+        },
+        "RandomForestRegressor": {
+          "params": {
+            "n_estimators": 80,
+            "max_depth": 16,
+            "min_samples_leaf": 25,
+            "max_samples": 0.5,
+            "n_jobs": -1
+          },
+          "fit_and_cv_seconds": 85.87,
+          "train": {
+            "mae": 10.0438,
+            "mse": 167.4811,
+            "rmse": 12.9415,
+            "r2": 0.6909
+          },
+          "cv_train": {
+            "mae_mean": 10.4718,
+            "rmse_mean": 13.4893,
+            "rmse_std": 0.0296,
+            "r2_mean": 0.6642,
+            "r2_std": 0.0011
+          },
+          "test": {
+            "mae": 10.4835,
+            "mse": 182.7724,
+            "rmse": 13.5193,
+            "r2": 0.6635
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.5778,
+            "r2_diff_train_minus_test": 0.0274
+          }
+        },
+        "HistGradientBoostingRegressor": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          },
+          "fit_and_cv_seconds": 51.38,
+          "train": {
+            "mae": 10.202,
+            "mse": 172.6001,
+            "rmse": 13.1377,
+            "r2": 0.6815
+          },
+          "cv_train": {
+            "mae_mean": 10.2996,
+            "rmse_mean": 13.2696,
+            "rmse_std": 0.0235,
+            "r2_mean": 0.6751,
+            "r2_std": 0.0008
+          },
+          "test": {
+            "mae": 10.2952,
+            "mse": 176.5745,
+            "rmse": 13.2881,
+            "r2": 0.675
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.1504,
+            "r2_diff_train_minus_test": 0.0065
+          }
+        }
+      }
+    },
+    "chronological_config_a": {
+      "tuning": {
+        "DecisionTreeRegressor": {
+          "candidates": [
+            {
+              "params": {
+                "max_depth": 6,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 14.2425,
+              "cv_r2": 0.6263
+            },
+            {
+              "params": {
+                "max_depth": 10,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.9076,
+              "cv_r2": 0.6436
+            },
+            {
+              "params": {
+                "max_depth": 14,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.9332,
+              "cv_r2": 0.6423
+            }
+          ],
+          "selected_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 50
+          }
+        },
+        "HistGradientBoostingRegressor": {
+          "candidates": [
+            {
+              "params": {
+                "learning_rate": 0.05,
+                "max_iter": 200,
+                "max_leaf_nodes": 31,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.4865,
+              "cv_r2": 0.6649
+            },
+            {
+              "params": {
+                "learning_rate": 0.08,
+                "max_iter": 250,
+                "max_leaf_nodes": 63,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.4943,
+              "cv_r2": 0.6645
+            }
+          ],
+          "selected_params": {
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          }
+        }
+      },
+      "models": {
+        "DummyRegressor": {
+          "params": {
+            "strategy": "mean"
+          },
+          "fit_and_cv_seconds": 0.44,
+          "train": {
+            "mae": 18.9626,
+            "mse": 542.795,
+            "rmse": 23.298,
+            "r2": 0.0
+          },
+          "cv_train": null,
+          "test": {
+            "mae": 18.9287,
+            "mse": 540.9009,
+            "rmse": 23.2573,
+            "r2": -0.0038
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": -0.0407,
+            "r2_diff_train_minus_test": 0.0038
+          },
+          "slices": {
+            "cohorts_2016_2019": {
+              "n_samples": 2379,
+              "mae": 20.3477,
+              "mse": 623.7112,
+              "rmse": 24.9742,
+              "r2": -0.0223
+            }
+          }
+        },
+        "LinearRegression": {
+          "params": {},
+          "fit_and_cv_seconds": 0.6,
+          "train": {
+            "mae": 10.6488,
+            "mse": 185.9238,
+            "rmse": 13.6354,
+            "r2": 0.6575
+          },
+          "cv_train": null,
+          "test": {
+            "mae": 10.5659,
+            "mse": 189.5503,
+            "rmse": 13.7677,
+            "r2": 0.6482
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.1323,
+            "r2_diff_train_minus_test": 0.0093
+          },
+          "slices": {
+            "cohorts_2016_2019": {
+              "n_samples": 2379,
+              "mae": 18.8409,
+              "mse": 599.8079,
+              "rmse": 24.491,
+              "r2": 0.0168
+            }
+          }
+        },
+        "DecisionTreeRegressor": {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 50
+          },
+          "fit_and_cv_seconds": 1.37,
+          "train": {
+            "mae": 10.583,
+            "mse": 183.3769,
+            "rmse": 13.5417,
+            "r2": 0.6622
+          },
+          "cv_train": null,
+          "test": {
+            "mae": 10.7879,
+            "mse": 196.2496,
+            "rmse": 14.0089,
+            "r2": 0.6358
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.4672,
+            "r2_diff_train_minus_test": 0.0264
+          },
+          "slices": {
+            "cohorts_2016_2019": {
+              "n_samples": 2379,
+              "mae": 18.3858,
+              "mse": 568.789,
+              "rmse": 23.8493,
+              "r2": 0.0677
+            }
+          }
+        },
+        "RandomForestRegressor": {
+          "params": {
+            "n_estimators": 80,
+            "max_depth": 16,
+            "min_samples_leaf": 25,
+            "max_samples": 0.5,
+            "n_jobs": -1
+          },
+          "fit_and_cv_seconds": 10.51,
+          "train": {
+            "mae": 10.1289,
+            "mse": 169.1194,
+            "rmse": 13.0046,
+            "r2": 0.6884
+          },
+          "cv_train": null,
+          "test": {
+            "mae": 10.491,
+            "mse": 187.3163,
+            "rmse": 13.6864,
+            "r2": 0.6524
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.6818,
+            "r2_diff_train_minus_test": 0.036
+          },
+          "slices": {
+            "cohorts_2016_2019": {
+              "n_samples": 2379,
+              "mae": 18.3604,
+              "mse": 569.8173,
+              "rmse": 23.8708,
+              "r2": 0.066
+            }
+          }
+        },
+        "HistGradientBoostingRegressor": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          },
+          "fit_and_cv_seconds": 5.19,
+          "train": {
+            "mae": 10.4064,
+            "mse": 178.3594,
+            "rmse": 13.3551,
+            "r2": 0.6714
+          },
+          "cv_train": null,
+          "test": {
+            "mae": 10.568,
+            "mse": 190.5297,
+            "rmse": 13.8032,
+            "r2": 0.6464
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.4481,
+            "r2_diff_train_minus_test": 0.025
+          },
+          "slices": {
+            "cohorts_2016_2019": {
+              "n_samples": 2379,
+              "mae": 19.126,
+              "mse": 606.1784,
+              "rmse": 24.6207,
+              "r2": 0.0064
+            }
+          }
+        }
+      }
+    },
+    "chronological_config_b": {
+      "tuning": {
+        "DecisionTreeRegressor": {
+          "candidates": [
+            {
+              "params": {
+                "max_depth": 6,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 14.2428,
+              "cv_r2": 0.6263
+            },
+            {
+              "params": {
+                "max_depth": 10,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.8951,
+              "cv_r2": 0.6443
+            },
+            {
+              "params": {
+                "max_depth": 14,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.9127,
+              "cv_r2": 0.6434
+            }
+          ],
+          "selected_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 50
+          }
+        },
+        "HistGradientBoostingRegressor": {
+          "candidates": [
+            {
+              "params": {
+                "learning_rate": 0.05,
+                "max_iter": 200,
+                "max_leaf_nodes": 31,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.2878,
+              "cv_r2": 0.6747
+            },
+            {
+              "params": {
+                "learning_rate": 0.08,
+                "max_iter": 250,
+                "max_leaf_nodes": 63,
+                "min_samples_leaf": 50
+              },
+              "cv_rmse": 13.2905,
+              "cv_r2": 0.6746
+            }
+          ],
+          "selected_params": {
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          }
+        }
+      },
+      "models": {
+        "DummyRegressor": {
+          "params": {
+            "strategy": "mean"
+          },
+          "fit_and_cv_seconds": 0.78,
+          "train": {
+            "mae": 18.9626,
+            "mse": 542.795,
+            "rmse": 23.298,
+            "r2": 0.0
+          },
+          "cv_train": null,
+          "test": {
+            "mae": 18.9287,
+            "mse": 540.9009,
+            "rmse": 23.2573,
+            "r2": -0.0038
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": -0.0407,
+            "r2_diff_train_minus_test": 0.0038
+          },
+          "slices": {
+            "cohorts_2016_2019": {
+              "n_samples": 2379,
+              "mae": 20.3477,
+              "mse": 623.7112,
+              "rmse": 24.9742,
+              "r2": -0.0223
+            }
+          }
+        },
+        "LinearRegression": {
+          "params": {},
+          "fit_and_cv_seconds": 1.95,
+          "train": {
+            "mae": 10.4746,
+            "mse": 180.3965,
+            "rmse": 13.4312,
+            "r2": 0.6677
+          },
+          "cv_train": null,
+          "test": {
+            "mae": 10.4014,
+            "mse": 184.119,
+            "rmse": 13.569,
+            "r2": 0.6583
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.1378,
+            "r2_diff_train_minus_test": 0.0094
+          },
+          "slices": {
+            "cohorts_2016_2019": {
+              "n_samples": 2379,
+              "mae": 18.4358,
+              "mse": 577.6257,
+              "rmse": 24.0338,
+              "r2": 0.0532
+            }
+          }
+        },
+        "DecisionTreeRegressor": {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 50
+          },
+          "fit_and_cv_seconds": 3.54,
+          "train": {
+            "mae": 10.5666,
+            "mse": 182.8577,
+            "rmse": 13.5225,
+            "r2": 0.6631
+          },
+          "cv_train": null,
+          "test": {
+            "mae": 10.7582,
+            "mse": 195.4029,
+            "rmse": 13.9787,
+            "r2": 0.6374
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.4562,
+            "r2_diff_train_minus_test": 0.0257
+          },
+          "slices": {
+            "cohorts_2016_2019": {
+              "n_samples": 2379,
+              "mae": 18.1734,
+              "mse": 557.8862,
+              "rmse": 23.6196,
+              "r2": 0.0855
+            }
+          }
+        },
+        "RandomForestRegressor": {
+          "params": {
+            "n_estimators": 80,
+            "max_depth": 16,
+            "min_samples_leaf": 25,
+            "max_samples": 0.5,
+            "n_jobs": -1
+          },
+          "fit_and_cv_seconds": 24.7,
+          "train": {
+            "mae": 10.0761,
+            "mse": 167.4052,
+            "rmse": 12.9385,
+            "r2": 0.6916
+          },
+          "cv_train": null,
+          "test": {
+            "mae": 10.4403,
+            "mse": 185.7457,
+            "rmse": 13.6289,
+            "r2": 0.6553
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.6904,
+            "r2_diff_train_minus_test": 0.0363
+          },
+          "slices": {
+            "cohorts_2016_2019": {
+              "n_samples": 2379,
+              "mae": 18.2266,
+              "mse": 564.2143,
+              "rmse": 23.7532,
+              "r2": 0.0752
+            }
+          }
+        },
+        "HistGradientBoostingRegressor": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          },
+          "fit_and_cv_seconds": 16.01,
+          "train": {
+            "mae": 10.2424,
+            "mse": 173.149,
+            "rmse": 13.1586,
+            "r2": 0.681
+          },
+          "cv_train": null,
+          "test": {
+            "mae": 10.3919,
+            "mse": 184.483,
+            "rmse": 13.5825,
+            "r2": 0.6577
+          },
+          "overfit_gap": {
+            "rmse_diff_test_minus_train": 0.4239,
+            "r2_diff_train_minus_test": 0.0233
+          },
+          "slices": {
+            "cohorts_2016_2019": {
+              "n_samples": 2379,
+              "mae": 18.4969,
+              "mse": 574.1722,
+              "rmse": 23.9619,
+              "r2": 0.0589
+            }
+          }
+        }
+      }
+    }
+  },
+  "selected_models": {
+    "primary_config_a": "HistGradientBoostingRegressor",
+    "secondary_config_b": "HistGradientBoostingRegressor"
+  },
+  "permutation_importance": {
+    "config_a_primary": [
+      {
+        "feature": "ENG.HS",
+        "importance_rmse_increase_mean": 2.7864,
+        "importance_rmse_increase_std": 0.0284
+      },
+      {
+        "feature": "NS.HS",
+        "importance_rmse_increase_mean": 1.3098,
+        "importance_rmse_increase_std": 0.0171
+      },
+      {
+        "feature": "CR.HS",
+        "importance_rmse_increase_mean": 1.0276,
+        "importance_rmse_increase_std": 0.0143
+      },
+      {
+        "feature": "SC.HS",
+        "importance_rmse_increase_mean": 1.0101,
+        "importance_rmse_increase_std": 0.0167
+      },
+      {
+        "feature": "MATH.HS",
+        "importance_rmse_increase_mean": 0.4911,
+        "importance_rmse_increase_std": 0.0074
+      },
+      {
+        "feature": "birthyear",
+        "importance_rmse_increase_mean": 0.2067,
+        "importance_rmse_increase_std": 0.0077
+      },
+      {
+        "feature": "int.s",
+        "importance_rmse_increase_mean": 0.0198,
+        "importance_rmse_increase_std": 0.0028
+      },
+      {
+        "feature": "comp.s",
+        "importance_rmse_increase_mean": 0.0085,
+        "importance_rmse_increase_std": 0.0021
+      },
+      {
+        "feature": "gender",
+        "importance_rmse_increase_mean": 0.0081,
+        "importance_rmse_increase_std": 0.0015
+      },
+      {
+        "feature": "wasm.s",
+        "importance_rmse_increase_mean": 0.0049,
+        "importance_rmse_increase_std": 0.0008
+      },
+      {
+        "feature": "car.s",
+        "importance_rmse_increase_mean": 0.0039,
+        "importance_rmse_increase_std": 0.0011
+      }
+    ],
+    "config_b_secondary": [
+      {
+        "feature": "ENG.HS",
+        "importance_rmse_increase_mean": 2.6926,
+        "importance_rmse_increase_std": 0.0315
+      },
+      {
+        "feature": "NS.HS",
+        "importance_rmse_increase_mean": 1.4535,
+        "importance_rmse_increase_std": 0.0178
+      },
+      {
+        "feature": "CR.HS",
+        "importance_rmse_increase_mean": 0.9219,
+        "importance_rmse_increase_std": 0.0137
+      },
+      {
+        "feature": "SC.HS",
+        "importance_rmse_increase_mean": 0.8229,
+        "importance_rmse_increase_std": 0.0178
+      },
+      {
+        "feature": "MATH.HS",
+        "importance_rmse_increase_mean": 0.5434,
+        "importance_rmse_increase_std": 0.0101
+      },
+      {
+        "feature": "degree.focus",
+        "importance_rmse_increase_mean": 0.3413,
+        "importance_rmse_increase_std": 0.0098
+      },
+      {
+        "feature": "birthyear",
+        "importance_rmse_increase_mean": 0.1902,
+        "importance_rmse_increase_std": 0.007
+      },
+      {
+        "feature": "degree.method",
+        "importance_rmse_increase_mean": 0.1202,
+        "importance_rmse_increase_std": 0.0059
+      },
+      {
+        "feature": "int.s",
+        "importance_rmse_increase_mean": 0.0153,
+        "importance_rmse_increase_std": 0.0019
+      },
+      {
+        "feature": "gender",
+        "importance_rmse_increase_mean": 0.0097,
+        "importance_rmse_increase_std": 0.0014
+      },
+      {
+        "feature": "comp.s",
+        "importance_rmse_increase_mean": 0.0065,
+        "importance_rmse_increase_std": 0.0009
+      },
+      {
+        "feature": "car.s",
+        "importance_rmse_increase_mean": 0.0042,
+        "importance_rmse_increase_std": 0.001
+      },
+      {
+        "feature": "wasm.s",
+        "importance_rmse_increase_mean": 0.0015,
+        "importance_rmse_increase_std": 0.0005
+      }
+    ]
+  }
+}
